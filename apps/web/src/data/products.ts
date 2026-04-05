@@ -1,0 +1,60 @@
+import { Product } from '@/lib/types';
+
+export const products: Product[] = [
+  {
+    id: 'airpods',
+    slug: 'airpods-case',
+    name: { he: 'AirPods', en: 'AirPods Case' },
+    description: {
+      he: 'נרתיק סרוג בעבודת יד, מתאים לכל סוגי האוזניות האלחוטיות. כל נרתיק נסרג ביד עם קרבינר מתכת איכותי.',
+      en: 'Handmade knitted case, fits all types of wireless earbuds. Each case is hand-knitted with a quality metal carabiner.',
+    },
+    price: 65,
+    images: [
+      '/images/products/airpods/blue-navy.svg',
+      '/images/products/airpods/beige.svg',
+      '/images/products/airpods/crimson.svg',
+      '/images/products/airpods/yellow-brown.svg',
+      '/images/products/airpods/pink-multi.svg',
+      '/images/products/airpods/dark-green.svg',
+      '/images/products/airpods/pastel.svg',
+      '/images/products/airpods/black-white.svg',
+      '/images/products/airpods/pink-green.svg',
+      '/images/products/airpods/brown-cream.svg',
+    ],
+    category: 'accessories',
+    material: { he: 'חוטי טריקו', en: 'T-shirt yarn' },
+    colorVariants: [
+      { name: { he: 'כחול/נייבי', en: 'Blue/Navy' }, image: '/images/products/airpods/blue-navy.svg', hex: '#4A6A8A' },
+      { name: { he: 'בז\'', en: 'Beige' }, image: '/images/products/airpods/beige.svg', hex: '#D4C5A9' },
+      { name: { he: 'בורדו/ורוד', en: 'Crimson/Pink' }, image: '/images/products/airpods/crimson.svg', hex: '#A0134E' },
+      { name: { he: 'צהוב/חום', en: 'Yellow/Brown' }, image: '/images/products/airpods/yellow-brown.svg', hex: '#C4972A' },
+      { name: { he: 'ורוד', en: 'Pink' }, image: '/images/products/airpods/pink-multi.svg', hex: '#E83778' },
+      { name: { he: 'ירוק כהה', en: 'Dark Green' }, image: '/images/products/airpods/dark-green.svg', hex: '#1A5C4A' },
+      { name: { he: 'פסטל', en: 'Pastel' }, image: '/images/products/airpods/pastel.svg', hex: '#E8C8D8' },
+      { name: { he: 'שחור/לבן', en: 'Black/White' }, image: '/images/products/airpods/black-white.svg', hex: '#333333' },
+      { name: { he: 'ורוד/ירוק', en: 'Pink/Green' }, image: '/images/products/airpods/pink-green.svg', hex: '#C4295C' },
+      { name: { he: 'חום/קרם', en: 'Brown/Cream' }, image: '/images/products/airpods/brown-cream.svg', hex: '#5C4A3A' },
+    ],
+    inStock: true,
+  },
+  {
+    id: 'oro',
+    slug: 'oro-clutch',
+    name: { he: 'ORO', en: 'ORO' },
+    description: {
+      he: 'קלאץ\' דמוי עור בצבע זהב. סרוג בעבודת יד עם סגירה אלגנטית. עיצוב מרשים שמשלב סריגה עם מראה יוקרתי.',
+      en: 'Gold-colored faux leather clutch. Handmade knitted with an elegant clasp closure. A striking design that combines knitting with a luxurious look.',
+    },
+    price: 65,
+    images: [
+      '/images/products/oro/oro-1.svg',
+      '/images/products/oro/oro-2.svg',
+      '/images/products/oro/oro-3.svg',
+      '/images/products/oro/oro-4.svg',
+    ],
+    category: 'bags',
+    material: { he: 'דמוי עור', en: 'Faux leather' },
+    inStock: true,
+  },
+];

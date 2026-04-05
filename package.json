@@ -1,0 +1,16 @@
+{
+  "name": "vilner",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "dev:web": "turbo dev --filter=web",
+    "dev:cms": "turbo dev --filter=cms"
+  },
+  "devDependencies": {
+    "turbo": "^2"
+  }
+}

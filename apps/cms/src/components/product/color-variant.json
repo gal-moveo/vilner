@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_product_color_variants",
+  "info": {
+    "displayName": "Color Variant",
+    "description": "A color variant of a product"
+  },
+  "options": {},
+  "attributes": {
+    "name_he": {
+      "type": "string",
+      "required": true
+    },
+    "name_en": {
+      "type": "string",
+      "required": true
+    },
+    "hex": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

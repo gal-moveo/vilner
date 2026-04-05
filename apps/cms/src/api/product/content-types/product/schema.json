@@ -1,0 +1,74 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product",
+    "description": "Products for the VILNÉR store"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name_he": {
+      "type": "string",
+      "required": true
+    },
+    "name_en": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name_en",
+      "required": true
+    },
+    "description_he": {
+      "type": "text"
+    },
+    "description_en": {
+      "type": "text"
+    },
+    "price": {
+      "type": "decimal",
+      "required": true
+    },
+    "salePrice": {
+      "type": "decimal"
+    },
+    "category": {
+      "type": "enumeration",
+      "enum": ["bags", "tops", "accessories"],
+      "required": true,
+      "default": "bags"
+    },
+    "material_he": {
+      "type": "string"
+    },
+    "material_en": {
+      "type": "string"
+    },
+    "inStock": {
+      "type": "boolean",
+      "default": true,
+      "required": true
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "required": false,
+      "allowedTypes": ["images"]
+    },
+    "colorVariants": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.color-variant"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
