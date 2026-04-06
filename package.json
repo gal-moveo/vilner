@@ -5,12 +5,9 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "turbo dev",
-    "build": "turbo build",
-    "dev:web": "turbo dev --filter=web",
-    "dev:cms": "turbo dev --filter=cms"
-  },
-  "devDependencies": {
-    "turbo": "^2"
+    "dev:web": "npm run dev -w apps/web",
+    "dev:cms": "npm run dev -w apps/cms",
+    "build:web": "npm run build -w apps/web",
+    "build:cms": "npm run build -w apps/cms"
   }
 }
