@@ -4,8 +4,7 @@ import Link from 'next/link';
 import { useLocale } from '@/lib/locale-context';
 
 export default function HeroSection() {
-  const { t, locale } = useLocale();
-  const langParam = locale === 'he' ? '' : '?lang=en';
+  const { t, localePath } = useLocale();
 
   return (
     <section className="relative h-[85vh] md:h-[90vh] bg-black flex items-center justify-center overflow-hidden">
@@ -28,7 +27,7 @@ export default function HeroSection() {
           {t.heroSubtitle}
         </p>
         <Link
-          href={`/shop${langParam}`}
+          href={localePath('/shop')}
           className="inline-block border-2 border-white px-10 py-3 text-sm font-bold uppercase tracking-[0.2em] hover:bg-white hover:text-black transition-colors duration-300"
         >
           {t.heroCta}

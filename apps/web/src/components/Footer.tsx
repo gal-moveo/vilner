@@ -6,8 +6,7 @@ import { useLocale } from '@/lib/locale-context';
 const INSTAGRAM_URL = 'https://www.instagram.com/_vilner_';
 
 export default function Footer() {
-  const { t, locale, dir } = useLocale();
-  const langParam = locale === 'he' ? '' : '?lang=en';
+  const { t, locale, dir, localePath } = useLocale();
 
   return (
     <footer className="bg-black text-white" dir={dir}>
@@ -29,13 +28,13 @@ export default function Footer() {
               {locale === 'he' ? 'ניווט' : 'Navigate'}
             </h4>
             <nav className="flex flex-col gap-2">
-              <Link href={`/shop${langParam}`} className="text-sm text-neutral-400 hover:text-white transition-colors">
+              <Link href={localePath('/shop')} className="text-sm text-neutral-400 hover:text-white transition-colors">
                 {t.shop}
               </Link>
-              <Link href={`/about${langParam}`} className="text-sm text-neutral-400 hover:text-white transition-colors">
+              <Link href={localePath('/about')} className="text-sm text-neutral-400 hover:text-white transition-colors">
                 {t.about}
               </Link>
-              <Link href={`/contact${langParam}`} className="text-sm text-neutral-400 hover:text-white transition-colors">
+              <Link href={localePath('/contact')} className="text-sm text-neutral-400 hover:text-white transition-colors">
                 {t.contact}
               </Link>
             </nav>

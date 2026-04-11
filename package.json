@@ -5,9 +5,13 @@
     "apps/*"
   ],
   "scripts": {
+    "dev": "concurrently -n web,cms \"npm run dev:web\" \"npm run dev:cms\"",
     "dev:web": "npm run dev -w apps/web",
     "dev:cms": "npm run dev -w apps/cms",
     "build:web": "npm run build -w apps/web",
     "build:cms": "npm run build -w apps/cms"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
   }
 }

@@ -4,15 +4,55 @@ import { useState, FormEvent } from 'react';
 import { useLocale } from '@/lib/locale-context';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/_vilner_';
+const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337';
+const STRAPI_TOKEN = process.env.NEXT_PUBLIC_STRAPI_TOKEN || '';
 
 export default function ContactPage() {
   const { t, locale } = useLocale();
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (e: FormEvent) => {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    // For now, just show success. Later can integrate with email service.
-    setSubmitted(true);
+    setSending(true);
+    setError('');
+
+    try {
+      const res = await fetch(`${STRAPI_URL}/api/messages`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(STRAPI_TOKEN ? { Authorization: `Bearer ${STRAPI_TOKEN}` } : {}),
+        },
+        body: JSON.stringify({
+          data: {
+            name,
+            email,
+            body: message,
+          },
+        }),
+      });
+
+      if (!res.ok) {
+        throw new Error(`Server error: ${res.status}`);
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      console.error('Contact form error:', err);
+      setError(
+        locale === 'he'
+          ? 'שגיאה בשליחת ההודעה. נסו שוב או פנו אלינו באינסטגרם.'
+          : 'Failed to send message. Please try again or contact us on Instagram.'
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -41,6 +81,8 @@ export default function ContactPage() {
             <input
               type="text"
               required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               className="w-full border border-neutral-300 px-4 py-3 text-sm focus:border-black focus:outline-none transition-colors"
               placeholder={locale === 'he' ? 'השם שלכם' : 'Your name'}
             />
@@ -52,6 +94,8 @@ export default function ContactPage() {
             <input
               type="email"
               required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               className="w-full border border-neutral-300 px-4 py-3 text-sm focus:border-black focus:outline-none transition-colors"
               placeholder={locale === 'he' ? 'האימייל שלכם' : 'Your email'}
             />
@@ -63,15 +107,25 @@ export default function ContactPage() {
             <textarea
               required
               rows={5}
+              value={message}
+              onChange={(e) => setMessage(e.target.value)}
               className="w-full border border-neutral-300 px-4 py-3 text-sm focus:border-black focus:outline-none transition-colors resize-none"
               placeholder={locale === 'he' ? 'מה תרצו לספר לנו?' : 'What would you like to tell us?'}
             />
           </div>
+
+          {error && (
+            <p className="text-red-600 text-sm text-center">{error}</p>
+          )}
+
           <button
             type="submit"
-            className="w-full bg-black text-white py-3.5 text-sm font-bold uppercase tracking-[0.15em] hover:bg-neutral-800 transition-colors"
+            disabled={sending}
+            className="w-full bg-black text-white py-3.5 text-sm font-bold uppercase tracking-[0.15em] hover:bg-neutral-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {t.contactSend}
+            {sending
+              ? locale === 'he' ? 'שולח...' : 'Sending...'
+              : t.contactSend}
           </button>
         </form>
       )}

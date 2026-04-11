@@ -7,7 +7,7 @@ import { useLocale } from '@/lib/locale-context';
 import { useCart } from '@/lib/cart-context';
 
 export default function Header() {
-  const { t, locale, switchUrl, dir } = useLocale();
+  const { t, switchUrl, dir, localePath } = useLocale();
   const { totalItems, setIsOpen } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -17,8 +17,6 @@ export default function Header() {
     { href: '/about', label: t.about },
     { href: '/contact', label: t.contact },
   ];
-
-  const langParam = locale === 'he' ? '?lang=en' : '';
 
   return (
     <header className="sticky top-0 z-50 bg-white border-b border-neutral-200" dir={dir}>
@@ -45,7 +43,7 @@ export default function Header() {
           {navLinks.map((link) => (
             <Link
               key={link.href}
-              href={`${link.href}${langParam}`}
+              href={localePath(link.href)}
               className="text-sm font-semibold uppercase tracking-wider hover:opacity-60 transition-opacity"
             >
               {link.label}
@@ -54,7 +52,7 @@ export default function Header() {
         </nav>
 
         {/* Logo - center */}
-        <Link href={`/${langParam}`} className="absolute left-1/2 -translate-x-1/2">
+        <Link href={localePath('/')} className="absolute left-1/2 -translate-x-1/2">
           <Image
             src="/images/logo.svg"
             alt="VILNÉR"
@@ -101,7 +99,7 @@ export default function Header() {
             {navLinks.map((link) => (
               <Link
                 key={link.href}
-                href={`${link.href}${langParam}`}
+                href={localePath(link.href)}
                 onClick={() => setMenuOpen(false)}
                 className="text-lg font-bold uppercase tracking-wider py-3 border-b border-neutral-100 hover:opacity-60 transition-opacity"
               >

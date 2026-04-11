@@ -11,12 +11,11 @@ import ProductCard from '@/components/ProductCard';
 
 export default function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
-  const { t, locale } = useLocale();
+  const { t, locale, localePath } = useLocale();
   const { addItem } = useCart();
   const { products } = useProducts();
   const [currentImage, setCurrentImage] = useState(0);
   const [selectedColor, setSelectedColor] = useState(0);
-  const langParam = locale === 'he' ? '' : '?lang=en';
 
   const product = products.find((p) => p.slug === slug);
 
@@ -26,7 +25,7 @@ export default function ProductPage() {
         <h1 className="text-2xl font-bold mb-4">
           {locale === 'he' ? 'המוצר לא נמצא' : 'Product not found'}
         </h1>
-        <Link href={`/shop${langParam}`} className="underline">
+        <Link href={localePath('/shop')} className="underline">
           {locale === 'he' ? 'חזרה לחנות' : 'Back to shop'}
         </Link>
       </div>
@@ -51,9 +50,9 @@ export default function ProductPage() {
     <div className="max-w-7xl mx-auto px-4 md:px-8 py-8 md:py-12">
       {/* Breadcrumb */}
       <nav className="text-sm text-neutral-400 mb-6">
-        <Link href={`/${langParam}`} className="hover:text-black">{t.home}</Link>
+        <Link href={localePath('/')} className="hover:text-black">{t.home}</Link>
         {' / '}
-        <Link href={`/shop${langParam}`} className="hover:text-black">{t.shop}</Link>
+        <Link href={localePath('/shop')} className="hover:text-black">{t.shop}</Link>
         {' / '}
         <span className="text-black">{name}</span>
       </nav>

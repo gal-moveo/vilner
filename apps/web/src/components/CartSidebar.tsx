@@ -3,11 +3,12 @@
 import { useLocale } from '@/lib/locale-context';
 import { useCart } from '@/lib/cart-context';
 import Image from 'next/image';
+import Link from 'next/link';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/_vilner_';
 
 export default function CartSidebar() {
-  const { t, locale, dir } = useLocale();
+  const { t, locale, dir, localePath } = useLocale();
   const { items, removeItem, updateQuantity, isOpen, setIsOpen, totalPrice } = useCart();
 
   if (!isOpen) return null;
@@ -120,12 +121,18 @@ export default function CartSidebar() {
               <span>{t.cartTotal}</span>
               <span>₪{totalPrice}</span>
             </div>
-            <p className="text-xs text-neutral-500 text-center">{t.checkoutMessage}</p>
+            <Link
+              href={localePath('/cart')}
+              onClick={() => setIsOpen(false)}
+              className="block w-full bg-black text-white text-center py-3 font-bold uppercase tracking-wider hover:bg-neutral-800 transition-colors"
+            >
+              {t.checkout}
+            </Link>
             <a
               href={INSTAGRAM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="block w-full bg-black text-white text-center py-3 font-bold uppercase tracking-wider hover:bg-neutral-800 transition-colors"
+              className="block w-full border border-black text-center py-3 text-sm font-bold uppercase tracking-wider hover:bg-black hover:text-white transition-colors"
             >
               {t.sendOnInstagram}
             </a>

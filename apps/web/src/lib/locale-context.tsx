@@ -1,7 +1,7 @@
 'use client';
 
-import { createContext, useContext, ReactNode, useMemo } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { createContext, useContext, ReactNode, useMemo, useCallback } from 'react';
+import { useSearchParams, usePathname } from 'next/navigation';
 import { Locale, getTranslations } from './i18n';
 
 interface LocaleContextType {
@@ -9,30 +9,41 @@ interface LocaleContextType {
   t: ReturnType<typeof getTranslations>;
   dir: 'rtl' | 'ltr';
   switchUrl: string;
+  localePath: (path: string) => string;
 }
 
 const LocaleContext = createContext<LocaleContextType | undefined>(undefined);
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
   const searchParams = useSearchParams();
+  const pathname = usePathname();
   const lang = searchParams.get('lang');
   const locale: Locale = lang === 'en' ? 'en' : 'he';
   const t = useMemo(() => getTranslations(locale), [locale]);
   const dir = locale === 'he' ? 'rtl' : 'ltr';
 
+  // Switch language URL: keeps the current path, toggles the lang param
   const switchUrl = useMemo(() => {
-    const params = new URLSearchParams(searchParams.toString());
     if (locale === 'he') {
-      params.set('lang', 'en');
+      return `${pathname}?lang=en`;
     } else {
-      params.delete('lang');
+      return pathname;
     }
-    const qs = params.toString();
-    return qs ? `?${qs}` : '/';
-  }, [locale, searchParams]);
+  }, [locale, pathname]);
+
+  // Helper to build a path that preserves the current locale
+  const localePath = useCallback(
+    (path: string) => {
+      if (locale === 'en') {
+        return `${path}?lang=en`;
+      }
+      return path;
+    },
+    [locale]
+  );
 
   return (
-    <LocaleContext.Provider value={{ locale, t, dir, switchUrl }}>
+    <LocaleContext.Provider value={{ locale, t, dir, switchUrl, localePath }}>
       {children}
     </LocaleContext.Provider>
   );

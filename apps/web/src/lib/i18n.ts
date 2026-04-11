@@ -44,6 +44,20 @@ export const translations = {
     sendOnInstagram: 'שלחו הודעה באינסטגרם',
     orderSummary: 'סיכום הזמנה',
 
+    // Cart page
+    cartPageTitle: 'סל הקניות שלך',
+    cartItemsCount: 'פריטים',
+    cartBackToShop: 'חזרה לחנות',
+    cartCompleteOrder: 'סיום הזמנה',
+    cartCustomerName: 'שם מלא',
+    cartCustomerPhone: 'טלפון',
+    cartCustomerEmail: 'אימייל',
+    cartNotes: 'הערות להזמנה',
+    cartSaving: 'שומר...',
+    cartOrderSaved: 'ההזמנה נשמרה! ניצור איתכם קשר בקרוב',
+    cartOrderError: 'שגיאה בשמירת ההזמנה. נסו שוב או פנו אלינו באינסטגרם.',
+    accessories: 'אקססוריז',
+
     // About
     aboutTitle: 'הסיפור שלנו',
     aboutContent: `אנחנו, משפחת וילנר, מעצבים פריטים סרוגים כבר למעלה משלוש שנים. כל תיק שאנו יוצרים עובר תהליך ייחודי בידינו, מהרעיון והעיצוב ועד לבחירת החומרים והסריגה עצמה. אנחנו בוחרים בצמר איכותי שמעניק לפריטים שלנו נוחות ושיק בו זמנית.
@@ -123,6 +137,20 @@ export const translations = {
     checkoutMessage: 'Send us a message on Instagram to complete your order',
     sendOnInstagram: 'Message us on Instagram',
     orderSummary: 'Order Summary',
+
+    // Cart page
+    cartPageTitle: 'Your Cart',
+    cartItemsCount: 'items',
+    cartBackToShop: 'Back to Shop',
+    cartCompleteOrder: 'Complete Order',
+    cartCustomerName: 'Full Name',
+    cartCustomerPhone: 'Phone',
+    cartCustomerEmail: 'Email',
+    cartNotes: 'Order Notes',
+    cartSaving: 'Saving...',
+    cartOrderSaved: 'Order saved! We\'ll contact you soon',
+    cartOrderError: 'Failed to save order. Please try again or contact us on Instagram.',
+    accessories: 'Accessories',
 
     // About
     aboutTitle: 'Our Story',

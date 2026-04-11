@@ -7,15 +7,14 @@ import { useCart } from '@/lib/cart-context';
 import { Product } from '@/lib/types';
 
 export default function ProductCard({ product }: { product: Product }) {
-  const { locale, t } = useLocale();
+  const { locale, t, localePath } = useLocale();
   const { addItem } = useCart();
-  const langParam = locale === 'he' ? '' : '?lang=en';
 
   const name = locale === 'he' ? product.name.he : product.name.en;
 
   return (
     <div className="group">
-      <Link href={`/shop/${product.slug}${langParam}`} className="block">
+      <Link href={localePath(`/shop/${product.slug}`)} className="block">
         <div className="aspect-square bg-neutral-100 relative overflow-hidden">
           {product.images[0] ? (
             <Image
@@ -51,7 +50,7 @@ export default function ProductCard({ product }: { product: Product }) {
       </Link>
 
       <div className="mt-3 space-y-1">
-        <Link href={`/shop/${product.slug}${langParam}`}>
+        <Link href={localePath(`/shop/${product.slug}`)}>
           <h3 className="text-sm font-semibold uppercase tracking-wider group-hover:opacity-60 transition-opacity">
             {name}
           </h3>

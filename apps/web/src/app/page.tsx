@@ -7,9 +7,8 @@ import { useProducts } from '@/lib/products-provider';
 import Link from 'next/link';
 
 export default function Home() {
-  const { t, locale } = useLocale();
+  const { t, locale, localePath } = useLocale();
   const { products } = useProducts();
-  const langParam = locale === 'he' ? '' : '?lang=en';
   const featured = products.slice(0, 4);
 
   return (
@@ -24,7 +23,7 @@ export default function Home() {
               {locale === 'he' ? 'מוצרים נבחרים' : 'Featured'}
             </h2>
             <Link
-              href={`/shop${langParam}`}
+              href={localePath('/shop')}
               className="text-sm font-semibold underline hover:opacity-60 transition-opacity"
             >
               {locale === 'he' ? 'לכל המוצרים' : 'View All'}
@@ -50,7 +49,7 @@ export default function Home() {
               : "We are the Vilner family, and we've been designing knitted pieces for over three years. Every piece we create goes through a unique process in our hands — from the initial idea and design to selecting materials and the knitting itself."}
           </p>
           <Link
-            href={`/about${langParam}`}
+            href={localePath('/about')}
             className="inline-block border border-black px-8 py-2.5 text-sm font-bold uppercase tracking-wider hover:bg-black hover:text-white transition-colors"
           >
             {locale === 'he' ? 'קראו עוד' : 'Read More'}

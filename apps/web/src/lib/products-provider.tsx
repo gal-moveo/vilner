@@ -25,7 +25,7 @@ export function ProductsProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${STRAPI_URL}/api/products?populate=*`, { headers: strapiHeaders })
+    fetch(`${STRAPI_URL}/api/products?populate[images]=true&populate[colorVariants][populate][image]=true`, { headers: strapiHeaders })
       .then((res) => {
         if (!res.ok) {
           console.error(`Strapi responded with ${res.status} — did you enable public permissions?`);
@@ -40,8 +40,8 @@ export function ProductsProvider({ children }: { children: ReactNode }) {
           console.log('No products from Strapi, using static data');
           return;
         }
-        const mapped = items.map(mapProduct);
-        console.log('Mapped products:', mapped);
+        const mapped = items.map(mapProduct).map(mergeWithStatic);
+        console.log('Mapped+merged products:', JSON.stringify(mapped.map(p => ({ slug: p.slug, imgCount: p.images.length, variantCount: p.colorVariants?.length }))));
         setProducts(mapped);
       })
       .catch((err) => {
@@ -64,6 +64,32 @@ export function useProducts() {
   const context = useContext(ProductsContext);
   if (!context) throw new Error('useProducts must be used within ProductsProvider');
   return context;
+}
+
+/**
+ * If a Strapi product has no images, fall back to images from the matching
+ * static product (matched by slug). Same for color variant images.
+ */
+function mergeWithStatic(product: Product): Product {
+  const staticMatch = staticProducts.find((sp) => sp.slug === product.slug);
+  if (!staticMatch) return product;
+
+  // Fall back to static images when Strapi has none
+  const images = product.images.length > 0 ? product.images : staticMatch.images;
+
+  // Merge color variant images: if a variant has no image, use the static one
+  let colorVariants = product.colorVariants;
+  if (colorVariants && staticMatch.colorVariants) {
+    colorVariants = colorVariants.map((cv, i) => {
+      if (cv.image) return cv;
+      const staticVariant = staticMatch.colorVariants?.[i];
+      return { ...cv, image: staticVariant?.image || images[0] || '' };
+    });
+  } else if (!colorVariants && staticMatch.colorVariants) {
+    colorVariants = staticMatch.colorVariants;
+  }
+
+  return { ...product, images, colorVariants };
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

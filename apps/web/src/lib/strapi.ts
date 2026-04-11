@@ -79,7 +79,7 @@ function mapStrapiProduct(item: StrapiProduct): Product {
 export async function getProducts(): Promise<Product[]> {
   try {
     const res = await fetch(
-      `${STRAPI_URL}/api/products?populate=images,colorVariants.image&sort=createdAt:desc`,
+      `${STRAPI_URL}/api/products?populate[images]=true&populate[colorVariants][populate][image]=true&sort=createdAt:desc`,
       {
         headers: strapiHeaders,
         next: { revalidate: 60 },
@@ -102,8 +102,9 @@ export async function getProducts(): Promise<Product[]> {
 export async function getProductBySlug(slug: string): Promise<Product | null> {
   try {
     const res = await fetch(
-      `${STRAPI_URL}/api/products?filters[slug][$eq]=${slug}&populate=images,colorVariants.image`,
+      `${STRAPI_URL}/api/products?filters[slug][$eq]=${slug}&populate[images]=true&populate[colorVariants][populate][image]=true`,
       {
+        headers: strapiHeaders,
         next: { revalidate: 60 },
       }
     );
@@ -123,8 +124,9 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
 export async function getFeaturedProducts(): Promise<Product[]> {
   try {
     const res = await fetch(
-      `${STRAPI_URL}/api/products?filters[featured][$eq]=true&populate=images,colorVariants.image&sort=createdAt:desc`,
+      `${STRAPI_URL}/api/products?filters[featured][$eq]=true&populate[images]=true&populate[colorVariants][populate][image]=true&sort=createdAt:desc`,
       {
+        headers: strapiHeaders,
         next: { revalidate: 60 },
       }
     );
