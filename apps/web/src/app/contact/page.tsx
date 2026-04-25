@@ -4,8 +4,6 @@ import { useState, FormEvent } from 'react';
 import { useLocale } from '@/lib/locale-context';
 
 const INSTAGRAM_URL = 'https://www.instagram.com/_vilner_';
-const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337';
-const STRAPI_TOKEN = process.env.NEXT_PUBLIC_STRAPI_TOKEN || '';
 
 export default function ContactPage() {
   const { t, locale } = useLocale();
@@ -23,12 +21,9 @@ export default function ContactPage() {
     setError('');
 
     try {
-      const res = await fetch(`${STRAPI_URL}/api/messages`, {
+      const res = await fetch('/api/messages', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(STRAPI_TOKEN ? { Authorization: `Bearer ${STRAPI_TOKEN}` } : {}),
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           data: {
             name,

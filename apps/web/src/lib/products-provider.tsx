@@ -13,19 +13,13 @@ interface ProductsContextType {
 const ProductsContext = createContext<ProductsContextType | undefined>(undefined);
 
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337';
-const STRAPI_TOKEN = process.env.NEXT_PUBLIC_STRAPI_TOKEN || '';
-
-const strapiHeaders: HeadersInit = {
-  'Content-Type': 'application/json',
-  ...(STRAPI_TOKEN ? { Authorization: `Bearer ${STRAPI_TOKEN}` } : {}),
-};
 
 export function ProductsProvider({ children }: { children: ReactNode }) {
   const [products, setProducts] = useState<Product[]>(staticProducts);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    fetch(`${STRAPI_URL}/api/products?populate[images]=true&populate[colorVariants][populate][image]=true`, { headers: strapiHeaders })
+    fetch('/api/products')
       .then((res) => {
         if (!res.ok) {
           console.error(`Strapi responded with ${res.status} — did you enable public permissions?`);

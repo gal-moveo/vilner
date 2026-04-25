@@ -1,7 +1,7 @@
 import { Product, ColorVariant } from './types';
 
 const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337';
-const STRAPI_TOKEN = process.env.NEXT_PUBLIC_STRAPI_TOKEN || '';
+const STRAPI_TOKEN = process.env.STRAPI_TOKEN || '';
 
 const strapiHeaders: HeadersInit = {
   'Content-Type': 'application/json',

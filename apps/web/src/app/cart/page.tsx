@@ -6,8 +6,6 @@ import Link from 'next/link';
 import { useLocale } from '@/lib/locale-context';
 import { useCart } from '@/lib/cart-context';
 
-const STRAPI_URL = process.env.NEXT_PUBLIC_STRAPI_URL || 'http://localhost:1337';
-const STRAPI_TOKEN = process.env.NEXT_PUBLIC_STRAPI_TOKEN || '';
 const INSTAGRAM_URL = 'https://www.instagram.com/_vilner_';
 
 export default function CartPage() {
@@ -58,12 +56,9 @@ export default function CartPage() {
     }));
 
     try {
-      const res = await fetch(`${STRAPI_URL}/api/orders`, {
+      const res = await fetch('/api/orders', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(STRAPI_TOKEN ? { Authorization: `Bearer ${STRAPI_TOKEN}` } : {}),
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           data: {
             customerName: customerName || undefined,
